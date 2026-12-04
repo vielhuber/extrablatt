@@ -9222,7 +9222,7 @@ final class Extrablatt
         // like turning newspaper pages. Order must match the tab row in the
         // template below; search mode has no active tab and gets no pager.
         // c't stays out: it's a reference archive, not a page of the paper.
-        $navOrder = ['podcast', 'zeitung', 'hackernews', 'bild', 'pnp', 'reddit', 'x', 'medium', 'meldungen', 'crypto'];
+        $navOrder = ['zeitung', 'podcast', 'hackernews', 'bild', 'pnp', 'reddit', 'x', 'medium', 'meldungen', 'crypto'];
         $activeView = '';
         if ($isZeitung) {
             $activeView = 'zeitung';
@@ -9659,8 +9659,8 @@ HTML : '';
                         <span class="viewnav__chevron" aria-hidden="true"></span>
                     </button>
                     <div class="viewnav__tabs" id="viewnavTabs">
-                        <a class="viewnav__tab{$podcastActive}" href="/?view=podcast">Podcast</a>
                         <a class="viewnav__tab{$zeitungActive}" href="/?view=zeitung">Zeitung</a>
+                        <a class="viewnav__tab{$podcastActive}" href="/?view=podcast">Podcast</a>
                         {$mediaTabHtml['hackernews']}
                         <a class="viewnav__tab{$bildActive}" href="/?view=bild">BILD</a>
                         <a class="viewnav__tab{$pnpActive}" href="/?view=pnp">Lokal</a>

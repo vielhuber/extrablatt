@@ -40,12 +40,13 @@ try {
         message: 'Podcast must be an active menu item.'
     );
     $assert(
-        condition: str_contains($dashboard, 'Seite 1 / 10'),
-        message: 'Podcast must participate in page navigation.'
+        condition: str_contains($dashboard, 'Seite 2 / 10'),
+        message: 'Podcast must be the second page.'
     );
     $assert(
-        condition: str_contains($dashboard, 'href="/?view=zeitung" aria-label="Nächster Tab"'),
-        message: 'Podcast must precede Zeitung.'
+        condition: str_contains($dashboard, 'href="/?view=zeitung" aria-label="Vorheriger Tab"') &&
+            str_contains($dashboard, 'href="/?view=hackernews" aria-label="Nächster Tab"'),
+        message: 'Podcast must be between Zeitung and Hacker News.'
     );
     $assert(
         condition: !str_contains($dashboard, '<form class="filters"'),
@@ -286,8 +287,10 @@ try {
         [, $newspaper] = $request('/?view=zeitung', $cookie);
         $assert(
             condition: str_contains($newspaper, 'viewnav__tab--active" href="/?view=zeitung">Zeitung</a>') &&
-                !str_contains($newspaper, '<section class="podcast"'),
-            message: 'The explicit Zeitung route must remain available.'
+                !str_contains($newspaper, '<section class="podcast"') &&
+                str_contains($newspaper, 'Seite 1 / 10') &&
+                str_contains($newspaper, 'href="/?view=podcast" aria-label="Nächster Tab"'),
+            message: 'The explicit Zeitung route must be the first page, followed by Podcast.'
         );
         $assert(
             condition: !str_contains($page, 'podcast_test'),
