@@ -39,10 +39,7 @@ try {
         condition: str_contains($dashboard, 'viewnav__tab--active" href="/?view=podcast">Podcast</a>'),
         message: 'Podcast must be an active menu item.'
     );
-    $assert(
-        condition: str_contains($dashboard, 'Seite 2 / 10'),
-        message: 'Podcast must be the second page.'
-    );
+    $assert(condition: str_contains($dashboard, 'Seite 2 / 10'), message: 'Podcast must be the second page.');
     $assert(
         condition: str_contains($dashboard, 'href="/?view=zeitung" aria-label="Vorheriger Tab"') &&
             str_contains($dashboard, 'href="/?view=hackernews" aria-label="Nächster Tab"'),
