@@ -62,7 +62,7 @@ php -S 127.0.0.1:8080 -t .
 
 ## daily podcasts
 
-The main menu and bottom pager list `Zeitung` first and `Podcast` second. `Podcast` is still the default landing page. It lists daily newspaper episodes newest first, with an authenticated audio player for each completed episode. Page views never start a generation.
+The main menu and bottom pager list `Zeitung` first and `Podcast` second. `Zeitung` is the default page, including when clicking on `extrablatt!` at the top of the page. `Podcast` lists daily newspaper episodes newest first, with an authenticated audio player for each completed episode. Page views never start a generation.
 
 After the first successful newspaper generation of a calendar day in `Europe/Berlin`, the existing scrape launches one background audio job. The existing recurring scrape schedule therefore needs no additional cron. A later scrape on the same day does not regenerate or replace that day's episode, including failed or uncertain jobs. If no scrape succeeds that day, no episode is created.
 

@@ -78,9 +78,10 @@ try {
     $application->run();
     $home = (string) ob_get_clean();
     $assert(
-        condition: str_contains($home, 'viewnav__tab--active" href="/?view=podcast">Podcast</a>') &&
-            str_contains($home, '<section class="podcast"'),
-        message: 'The homepage must open Podcast.'
+        condition: str_contains($home, 'viewnav__tab--active" href="/?view=zeitung">Zeitung</a>') &&
+            !str_contains($home, '<section class="podcast"') &&
+            str_contains($home, 'Seite 1 / 10'),
+        message: 'The homepage must open Zeitung.'
     );
 
     $podcast = new Podcast(rootDirectory: $directory, python: '', authentication: '');
@@ -277,9 +278,10 @@ try {
         );
         [, $home] = $request('/', $cookie);
         $assert(
-            condition: str_contains($home, 'viewnav__tab--active" href="/?view=podcast">Podcast</a>') &&
-                str_contains($home, '15.11.2026'),
-            message: 'The authenticated homepage must show the Podcast archive.'
+            condition: str_contains($page, '<h1><a href="/">extrablatt!</a></h1>') &&
+                str_contains($home, 'viewnav__tab--active" href="/?view=zeitung">Zeitung</a>') &&
+                !str_contains($home, '<section class="podcast"'),
+            message: 'The heading link must open Zeitung from the Podcast archive.'
         );
         [, $newspaper] = $request('/?view=zeitung', $cookie);
         $assert(
