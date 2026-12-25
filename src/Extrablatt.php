@@ -4764,10 +4764,10 @@ final class Extrablatt
                 updated_at = :now;'
         );
 
-        $existingUrls = [];
-        foreach ($db->query(query: 'SELECT url FROM articles')->fetchAll(mode: PDO::FETCH_ASSOC) ?: [] as $row) {
-            $existingUrls[(string) $row['url']] = true;
-        }
+        $placeholders = implode(separator: ',', array: array_fill(start_index: 0, count: count(value: $urls), value: '?'));
+        $existing = $db->prepare(query: 'SELECT url FROM articles WHERE url IN (' . $placeholders . ')');
+        $existing->execute(params: $urls);
+        $existingUrls = array_fill_keys(keys: $existing->fetchAll(mode: PDO::FETCH_COLUMN), value: true);
 
         $now = time();
         $inserted = 0;
